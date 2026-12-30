@@ -1,0 +1,4 @@
+{
+ "version":"2.0.0",
+ "tasks":[{"label":"HanseGeo lokal starten","type":"process","command":"dotnet","args":["run","--project","src","--urls","http://127.0.0.1:5188"],"group":{"kind":"build","isDefault":true},"problemMatcher":"$msCompile"}]
+}

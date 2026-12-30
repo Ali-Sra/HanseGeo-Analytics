@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build: .
+    ports: ["127.0.0.1:5188:8080"]
+  db:
+    image: postgis/postgis:17-3.5
+    profiles: [analytics]
+    environment:
+      POSTGRES_DB: hansegeo
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/snapshot.sql:/docker-entrypoint-initdb.d/01-snapshot.sql:ro
+volumes:
+  pgdata:

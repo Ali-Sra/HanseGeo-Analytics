@@ -1,0 +1,17 @@
+Unfälle = COUNTROWS(HanseGeo)
+
+Mit Rad = SUM(HanseGeo[Rad])
+
+Mit Fußverkehr = SUM(HanseGeo[Fuss])
+
+Anteil Rad = DIVIDE([Mit Rad], [Unfälle])
+
+Schwer oder tödlich = CALCULATE([Unfälle], KEEPFILTERS(HanseGeo[Kategorie] IN {1, 2}))
+
+Anteil schwer oder tödlich = DIVIDE([Schwer oder tödlich], [Unfälle])
+
+Vorjahr =
+VAR Y = SELECTEDVALUE(HanseGeo[Jahr])
+RETURN IF(NOT ISBLANK(Y), CALCULATE([Unfälle], REMOVEFILTERS(HanseGeo[Jahr]), HanseGeo[Jahr] = Y - 1))
+
+Veränderung zum Vorjahr = DIVIDE([Unfälle] - [Vorjahr], [Vorjahr])

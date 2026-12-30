@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HanseGeo Analytics · Hamburg</title>
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><nav><strong><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#59dec0" d="M1 3h7v10h17V3h7v26h-7V19H8v10H1Z"/><circle cx="16.5" cy="6" r="4" fill="#ffb675"/></svg>HanseGeo <span>Analytics</span></strong>
+<a href="#compare">Stadtteile</a><a href="#details">Einzeldaten</a><a href="#method">Quellen</a><button id="print">Drucken / PDF</button></nav></header>
+<main>
+<div class="line"><div><small>HAMBURG &nbsp; / &nbsp; VERKEHRSSICHERHEIT</small><h1>Unfälle mit Personenschaden</h1></div>
+<div class="actions"><button id="csv">CSV ↓</button><button id="geo">GeoJSON ↓</button><button class="primary" id="xlsx">Excel ↓</button></div></div>
+<form id="filters">
+<label>Jahr<select id="year"></select></label>
+<label>Bezirk<select id="district"></select></label>
+<label>Stadtteil<select id="area"></select></label>
+<label>Beteiligung<select id="mode"></select></label>
+<label>Unfallschwere<select id="severity"></select></label>
+<details id="more"><summary>Zeit und Licht</summary><div class="extra">
+<label>Monat<select id="month"></select></label><label>Wochentag<select id="day"></select></label>
+<label>Stunde<select id="hour"></select></label><label>Lichtverhältnisse<select id="light"></select></label>
+</div></details><button type="reset">Zurücksetzen</button>
+</form>
+<p id="status" role="status">Die Daten werden geladen …</p>
+<div id="kpi"></div>
+<div class="grid">
+<article class="mapcard"><div class="line"><h2>Unfallorte</h2><select aria-label="Kartenebene" id="layer"><option value="areas">Stadtteile</option><option value="dots">Einzelpunkte</option><option value="heat">Heatmap</option><option value="clusters">Cluster · DBSCAN</option></select></div>
+<div id="map"></div>
+<div id="legend"></div>
+<div class="line control"><label>Umkreis<select id="radius"><option value="0">Aus</option><option value="250">250 m</option><option value="500">500 m</option><option value="1000">1 km</option><option value="3000">3 km</option><option value="5000">5 km</option><option value="10000">10 km</option></select></label>
+<button id="home">Hamburg zeigen</button><label><input id="streets" type="checkbox"> Straßenkarte online</label></div>
+<p id="hint"></p></article>
+<aside>
+<article><div class="line"><h2 id="rankTitle">Stadtteile</h2><span class="muted">Anzahl</span></div><div id="ranking"></div></article>
+<article><div class="line"><h2>Verlauf</h2><select id="interval" aria-label="Gruppierung"><option>Monate</option><option>Stunden</option><option>Wochentage</option></select></div><div class="plot"><canvas id="chart"></canvas></div><p id="chartnote"></p></article>
+</aside></div>
+<article id="compare"><div class="line"><h2>Stadtteile im Vergleich</h2><input id="search" type="search" aria-label="Stadtteil suchen" placeholder="Stadtteil suchen …"></div>
+<p>Eine Zeile auswählen, um den Stadtteil auf der Karte zu sehen. Die Tabelle vergleicht auch bei ausgewähltem Stadtteil das gesamte Filtergebiet.</p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><button id="prev">Zurück</button><span id="pages"></span><button id="next">Weiter</button></div></article>
+<article id="profile"><h2>Unfälle nach Uhrzeit</h2><p id="peak"></p><div id="hours"></div></article>
+<article id="details"><div class="line"><h2>Einzeldaten der Auswahl</h2><span id="count"></span></div>
+<div class="scroll"><table><thead><tr><th>Jahr</th><th>Monat</th><th>Tag</th><th>Stunde</th><th>Stadtteil</th><th>Schwerste Folge</th><th>Beteiligung</th></tr></thead><tbody id="events"></tbody></table></div>
+<div class="pager"><button id="before">Zurück</button><span id="pageInfo"></span><button id="after">Weiter</button></div></article>
+<article id="method"><h2>Datenstand und Grenzen der Auswertung</h2>
+<p>Jede Zeile zählt einen georeferenzierten Unfall mit Personenschaden. Die schwerste Unfallfolge bestimmt die Kategorie. Beteiligungen können sich überschneiden. Fallzahlen ohne Angaben zum Verkehrsaufkommen erlauben keinen Vergleich des individuellen Unfallrisikos.</p>
+<p id="quality"></p><p>Für 2025 enthält der Hamburger Ausschnitt 7.057 Punkte. <a href="https://www.statistik-nord.de/presse-veroeffentlichungen/presseinformationen/dokumentenansicht/verkehrsunfaelle-in-hamburg-2025-67850">Statistik Nord</a> meldet 7.635 Unfälle mit Personenschaden. Die Ursache der Differenz ist hier nicht geklärt. Alle Vergleiche beziehen sich auf den Unfallatlas.</p>
+<p><a href="https://www.opengeodata.nrw.de/produkte/transport_verkehr/unfallatlas/">Unfallatlas 2022–2025</a> · Statistische Ämter des Bundes und der Länder, Hamburg-Auszug mit räumlicher Zuordnung. <a href="https://suche.transparenz.hamburg.de/dataset/alkis-verwaltungsgrenzen-hamburg31">ALKIS-Verwaltungsgrenzen</a> · Freie und Hansestadt Hamburg, Landesbetrieb Geoinformation und Vermessung (LGV), Stand Mai 2026. Grenzen für die Anzeige vereinfacht. Beide Quellen unter <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung 2.0</a>.</p>
+<p>Die optionale Straßenkarte lädt Kartenkacheln von OpenStreetMap. Dabei erhält der Kartendienst die IP-Adresse und den Kartenausschnitt.</p></article>
+<footer>HanseGeo Analytics · Mohammadali Seraji · Unabhängiges Open-Data-Projekt</footer>
+</main>
+<script src="vendor/leaflet.js"></script><script src="vendor/leaflet-heat.js"></script><script src="vendor/chart.umd.js"></script><script src="vendor/exceljs.min.js"></script>
+<script src="analysis.js"></script><script src="map.js"></script><script src="export.js"></script><script src="app.js"></script></body></html>

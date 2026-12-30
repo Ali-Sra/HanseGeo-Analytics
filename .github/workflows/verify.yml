@@ -1,0 +1,21 @@
+name: HanseGeo
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build src
+      - run: node tests/analysis.cjs
+      - name: Test REST API
+        run: |
+          dotnet run --no-build --project src --urls http://127.0.0.1:5188 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5188/health
+          python3 tests/api.py
